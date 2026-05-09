@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-200: #bae6fd;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-900: #0c4a6e;
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(14, 165, 233, 0.08);
+  }
+  .glass-dark {
+    @apply bg-brand-900/80 backdrop-blur-[12px] border border-white/10 shadow-xl rounded-[24px];
+  }
+  .pill {
+    @apply px-[12px] py-[4px] rounded-full text-[11px] font-semibold uppercase tracking-wider;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-600 to-brand-400;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans bg-brand-50 text-slate-800;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-sans tracking-tight;
+}
+
+/* Custom animated gradient background for hero */
+.hero-bg {
+  background: radial-gradient(circle at top right, #BAE6FD 0%, #F0F9FF 50%, #E0F2FE 100%);
+}
+
+.water-drop {
+  background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(14, 165, 233, 0.2));
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+}
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
