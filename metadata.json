@@ -2,5 +2,7 @@
   "name": "Aqua Earth Pune",
   "description": "Premium water delivery service in Pune, offering daily fresh water with flexible plans and no advance payments.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
