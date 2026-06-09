@@ -28,18 +28,19 @@ export default function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      aria-label="Main navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? 'py-3' : 'py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className={`glass rounded-2xl px-6 py-3 flex items-center justify-between transition-all duration-300 ${isScrolled ? 'shadow-lg' : 'shadow-none bg-white/40'}`}>
-          <a href="#" className="flex items-center gap-2 group">
+          <a href="#" aria-label="Aqua Earth Home" className="flex items-center gap-2 group">
             <motion.div 
               whileHover={{ rotate: 15, scale: 1.1 }}
               className="bg-brand-500 p-2 rounded-xl text-white shadow-md shadow-brand-500/30"
             >
-              <Droplet size={24} className="fill-white/20" />
+              <Droplet size={24} className="fill-white/20" aria-hidden="true" />
             </motion.div>
             <span className="font-bold text-xl tracking-tight text-brand-900 group-hover:text-brand-600 transition-colors">
               Aqua Earth
@@ -74,8 +75,11 @@ export default function Navbar() {
           <button 
             className="md:hidden p-2 text-slate-700"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-expanded={isMobileMenuOpen}
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-haspopup="true"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
       </div>

@@ -139,36 +139,40 @@ export default function Products() {
         {/* Other Products */}
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
            {/* Packaged Water */}
-           <motion.div 
+           <motion.button 
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-4 p-4 border border-slate-100 rounded-2xl hover:border-brand-200 hover:shadow-md transition-all group cursor-pointer"
+              onClick={() => handleSelectPlan('Packaged Water Box')}
+              className="flex items-center text-left w-full gap-4 p-4 border border-slate-100 rounded-2xl hover:border-brand-200 hover:shadow-md transition-all group cursor-pointer bg-transparent focus:outline-none focus:ring-2 focus:ring-brand-500"
+              aria-label="Select Packaged Water Cartons plan"
            >
-              <div className="w-12 h-12 bg-slate-50 group-hover:bg-brand-50 rounded-xl flex items-center justify-center text-slate-500 group-hover:text-brand-500 transition-colors">
-                <Package size={24} />
+              <div className="w-12 h-12 bg-slate-50 group-hover:bg-brand-50 rounded-xl flex items-center justify-center text-slate-500 group-hover:text-brand-500 transition-colors shrink-0">
+                <Package size={24} aria-hidden="true" />
               </div>
               <div className="flex-1">
                 <h4 className="font-bold text-slate-900">Packaged Water Cartons</h4>
                 <p className="text-sm text-slate-500">1L (12 pcs) • 500ml (24) • 250ml (48)</p>
               </div>
-           </motion.div>
+           </motion.button>
 
             {/* Cold Drinks */}
-            <motion.div 
+            <motion.button 
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="flex items-center gap-4 p-4 border border-slate-100 rounded-2xl hover:border-brand-200 hover:shadow-md transition-all group cursor-pointer"
+              onClick={() => handleSelectPlan('Cold Drinks')}
+              className="flex items-center text-left w-full gap-4 p-4 border border-slate-100 rounded-2xl hover:border-brand-200 hover:shadow-md transition-all group cursor-pointer bg-transparent focus:outline-none focus:ring-2 focus:ring-brand-500"
+              aria-label="Select Cold Drinks and Beverages plan"
            >
-              <div className="w-12 h-12 bg-slate-50 group-hover:bg-brand-50 rounded-xl flex items-center justify-center text-slate-500 group-hover:text-brand-500 transition-colors">
-                <Snowflake size={24} />
+              <div className="w-12 h-12 bg-slate-50 group-hover:bg-brand-50 rounded-xl flex items-center justify-center text-slate-500 group-hover:text-brand-500 transition-colors shrink-0">
+                <Snowflake size={24} aria-hidden="true" />
               </div>
               <div className="flex-1">
                 <h4 className="font-bold text-slate-900">Cold Drinks / Beverages</h4>
                 <p className="text-sm text-slate-500">Available in 250ml, 500ml, and 1L sizes</p>
               </div>
-           </motion.div>
+           </motion.button>
         </div>
 
       </div>

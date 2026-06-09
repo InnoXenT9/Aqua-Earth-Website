@@ -35,11 +35,14 @@ export default function FAQ() {
             >
               <button 
                 onClick={() => setOpen(open === idx ? null : idx)}
+                aria-expanded={open === idx}
+                aria-controls={`faq-answer-${idx}`}
+                id={`faq-btn-${idx}`}
                 className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
               >
                 <span className="font-bold text-slate-900 pr-4">{faq.q}</span>
                 <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${open === idx ? 'bg-brand-500 text-white' : 'bg-brand-100 text-brand-600'}`}>
-                  {open === idx ? <Minus size={16} /> : <Plus size={16} />}
+                  {open === idx ? <Minus size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
                 </span>
               </button>
               <AnimatePresence>
@@ -49,6 +52,9 @@ export default function FAQ() {
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ duration: 0.2 }}
+                    id={`faq-answer-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${idx}`}
                   >
                     <div className="px-6 pb-5 pt-0 text-slate-600 leading-relaxed border-t border-slate-100 mt-2 pt-4">
                       {faq.a}

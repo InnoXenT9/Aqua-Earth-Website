@@ -69,7 +69,7 @@ export default function Contact() {
                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                href="https://wa.me/917821069749?text=Hello%20Aqua%20Earth!%20%F0%9F%92%A7%20I%20would%20like%20to%20place%20a%20new%20water%20delivery%20order.%20Please%20let%20me%20know%20how%20to%20proceed!"
                target="_blank"
-               rel="noreferrer"
+               rel="noopener noreferrer"
                className="inline-flex items-center gap-3 bg-green-500 text-white px-6 py-4 rounded-full font-bold shadow-lg shadow-green-500/30 hover:bg-green-600 transition-colors"
             >
               <MessageCircle size={24} />
@@ -86,24 +86,24 @@ export default function Contact() {
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
-                  <input required name="name" value={formData.name} onChange={handleChange} type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors" placeholder="John Doe" />
+                  <label htmlFor="form-full-name" className="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
+                  <input required id="form-full-name" name="name" value={formData.name} onChange={handleChange} type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors" placeholder="John Doe" />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
-                  <input required name="phone" value={formData.phone} onChange={handleChange} type="tel" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors" placeholder="+91 00000 00000" />
+                  <label htmlFor="form-phone-number" className="block text-sm font-semibold text-slate-700 mb-2">Phone Number</label>
+                  <input required id="form-phone-number" name="phone" value={formData.phone} onChange={handleChange} type="tel" className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors" placeholder="+91 00000 00000" />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">Complete Address</label>
-                <textarea required name="address" value={formData.address} onChange={handleChange} rows={3} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors resize-none" placeholder="House/Flat No., Building Name, Area, Pincode" />
+                <label htmlFor="form-complete-address" className="block text-sm font-semibold text-slate-700 mb-2">Complete Address</label>
+                <textarea required id="form-complete-address" name="address" value={formData.address} onChange={handleChange} rows={3} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors resize-none" placeholder="House/Flat No., Building Name, Area, Pincode" />
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <motion.div animate={highlight ? { scale: [1, 1.05, 1], borderColor: ["#e2e8f0", "#0ea5e9", "#e2e8f0"] } : {}} transition={{ duration: 0.5 }}>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Select Product</label>
-                  <select name="product" value={formData.product} onChange={handleChange} className={`w-full px-4 py-3 rounded-xl border ${highlight ? 'ring-2 ring-brand-500 border-brand-500' : 'border-slate-200 focus:ring-2 focus:ring-brand-500'} focus:outline-none bg-slate-50 focus:bg-white transition-all appearance-none`}>
+                  <label htmlFor="form-select-product" className="block text-sm font-semibold text-slate-700 mb-2">Select Product</label>
+                  <select id="form-select-product" name="product" value={formData.product} onChange={handleChange} className={`w-full px-4 py-3 rounded-xl border ${highlight ? 'ring-2 ring-brand-500 border-brand-500' : 'border-slate-200 focus:ring-2 focus:ring-brand-500'} focus:outline-none bg-slate-50 focus:bg-white transition-all appearance-none`}>
                     <option>20L PET Bottle</option>
                     <option>18L Cold Jar</option>
                     <option>Packaged Water Box</option>
@@ -111,8 +111,8 @@ export default function Contact() {
                   </select>
                 </motion.div>
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Delivery Type</label>
-                  <select name="delivery" value={formData.delivery} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors appearance-none">
+                  <label htmlFor="form-delivery-type" className="block text-sm font-semibold text-slate-700 mb-2">Delivery Type</label>
+                  <select id="form-delivery-type" name="delivery" value={formData.delivery} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors appearance-none">
                     <option>Daily Delivery</option>
                     <option>Alternate Day</option>
                     <option>Flexible (As needed)</option>
@@ -121,8 +121,8 @@ export default function Contact() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">Payment Preference</label>
-                <select name="payment" value={formData.payment} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors appearance-none">
+                <label htmlFor="form-payment-preference" className="block text-sm font-semibold text-slate-700 mb-2">Payment Preference</label>
+                <select id="form-payment-preference" name="payment" value={formData.payment} onChange={handleChange} className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 bg-slate-50 focus:bg-white transition-colors appearance-none">
                   <option>Pay Daily (Cash/UPI)</option>
                   <option>Pay Weekly (Cash/UPI)</option>
                 </select>
